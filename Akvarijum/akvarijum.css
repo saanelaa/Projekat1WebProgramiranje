@@ -1,0 +1,639 @@
+/* =========================================================
+   Akvarijum - stilovi
+   ========================================================= */
+
+.traka .izgled.aktivno
+{
+    background-color: var(--sljiva);
+    border-color: var(--sljiva);
+    color: #ffffff;
+}
+
+#bojaVode
+{
+    width: 36px;
+    height: 30px;
+    border: 1px solid var(--rub);
+    border-radius: 6px;
+    padding: 1px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.akv-raspored
+{
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+/* ===== Panel s ribama i dekoracijama ===== */
+.akv-panel
+{
+    background: #ffffff;
+    border: 1px solid var(--rub);
+    border-radius: 12px;
+    padding: 12px 10px 4px;
+}
+
+.panel-izbor
+{
+    display: flex;
+    gap: 3px;
+    background: var(--lavanda-svijetla);
+    border-radius: 9px;
+    padding: 3px;
+    margin-bottom: 10px;
+}
+
+.panel-tab
+{
+    flex: 1;
+    border: none;
+    background: transparent;
+    border-radius: 7px;
+    padding: 7px 4px;
+    font-family: NeoSans, Arial, sans-serif;
+    font-size: 13px;
+    color: var(--sljiva);
+    cursor: pointer;
+}
+
+.panel-tab.aktivan
+{
+    background: var(--sljiva);
+    color: #ffffff;
+}
+
+.paleta[hidden]
+{
+    display: none;
+}
+
+.savjet
+{
+    font-size: 12px;
+    color: var(--siva);
+    margin: 0 2px 8px;
+}
+
+.paleta
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.karta
+{
+    border: 1px solid var(--rub);
+    border-radius: 8px;
+    padding: 6px 3px 6px;
+    text-align: center;
+    background: var(--sadrzaj);
+    cursor: grab;
+    user-select: none;
+    transition: border-color 0.15s, background-color 0.15s, transform 0.1s;
+}
+
+.karta:hover
+{
+    border-color: var(--roza);
+    background: var(--lavanda-svijetla);
+}
+
+.karta:active
+{
+    transform: scale(0.97);
+}
+
+.karta .slicica
+{
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.karta img
+{
+    max-width: 80px;
+    max-height: 44px;
+    pointer-events: none;
+}
+
+.karta .ime
+{
+    display: block;
+    font-size: 11.5px;
+    line-height: 1.2;
+    margin-top: 3px;
+    color: var(--tekst);
+}
+
+.zona-oznaka
+{
+    display: inline-block;
+    font-size: 10px;
+    border-radius: 8px;
+    padding: 0 6px;
+    margin-top: 3px;
+    color: #ffffff;
+}
+
+.zona-povrsina { background: #3DA5D9; }
+.zona-sredina { background: #2C6E91; }
+.zona-dno { background: #8A6E4B; }
+
+/* ===== Akvarijum ===== */
+.akv-okvir
+{
+    position: relative;
+}
+
+.akvarijum
+{
+    position: relative;
+    height: 500px;
+    border-radius: 14px;
+    overflow: hidden;
+    user-select: none;
+    box-shadow: 0 6px 20px rgba(61, 44, 94, 0.2);
+}
+
+.voda
+{
+    position: absolute;
+    inset: 0;
+    transition: background 0.4s;
+}
+
+.zrake
+{
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.13) 0 30px, transparent 30px 95px);
+    -webkit-mask-image: linear-gradient(#000, transparent 75%);
+    mask-image: linear-gradient(#000, transparent 75%);
+    animation: zrake 10s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes zrake
+{
+    from { background-position: 0 0; opacity: 0.7; }
+    to { background-position: 140px 0; opacity: 1; }
+}
+
+.cestice
+{
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        radial-gradient(circle, rgba(170, 255, 240, 0.55) 1px, transparent 1.5px) 0 0 / 37px 41px,
+        radial-gradient(circle, rgba(255, 255, 255, 0.3) 1px, transparent 1.5px) 13px 20px / 53px 47px;
+    animation: cestice 40s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes cestice
+{
+    to { background-position: 0 -500px, 13px -480px; }
+}
+
+.povrsina-vode
+{
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 12px;
+    z-index: 1;
+    background: linear-gradient(rgba(255, 255, 255, 0.45), transparent);
+    pointer-events: none;
+}
+
+.pijesak
+{
+    position: absolute;
+    left: -5%;
+    right: -5%;
+    bottom: 0;
+    height: 14%;
+    z-index: 1;
+    border-radius: 50% 50% 0 0 / 22px 22px 0 0;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(0, 0, 0, 0.1) 1px, transparent 2px) 0 0 / 12px 9px,
+        radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.35) 1px, transparent 2px) 0 0 / 10px 8px,
+        linear-gradient(var(--p1), var(--p2));
+}
+
+.sloj
+{
+    position: absolute;
+    inset: 0;
+}
+
+/* Zone stanista (bonus) */
+.zone
+{
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.zone-aktivne .zone
+{
+    display: block;
+}
+
+.zona-linija
+{
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 2px dashed rgba(255, 255, 255, 0.45);
+}
+
+.zona-linija span
+{
+    position: absolute;
+    left: 10px;
+    top: 6px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.28);
+    border-radius: 10px;
+    padding: 2px 9px;
+}
+
+/* Dekoracije */
+.dek
+{
+    position: absolute;
+    z-index: 2;
+    cursor: grab;
+    touch-action: none;
+}
+
+.dek img
+{
+    display: block;
+    pointer-events: none;
+    transform-origin: 50% 100%;
+}
+
+.dek.njise img
+{
+    animation: njisanje 4s ease-in-out infinite alternate;
+}
+
+@keyframes njisanje
+{
+    from { transform: rotate(-3deg); }
+    to { transform: rotate(3deg); }
+}
+
+/* Ribe */
+.riba
+{
+    position: absolute;
+    z-index: 5;
+    cursor: grab;
+    touch-action: none;
+}
+
+.riba img
+{
+    display: block;
+    pointer-events: none;
+    animation: mahanje 0.9s ease-in-out infinite alternate;
+    transform-origin: 30% 50%;
+}
+
+@keyframes mahanje
+{
+    from { transform: rotate(-2.5deg) scaleX(1); }
+    to { transform: rotate(2.5deg) scaleX(0.96); }
+}
+
+.riba.jede img
+{
+    animation: jede 0.3s ease-out;
+}
+
+@keyframes jede
+{
+    50% { transform: scale(1.12); }
+}
+
+.riba.vucen,
+.dek.vucen
+{
+    cursor: grabbing;
+    z-index: 9;
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
+}
+
+.riba.vucen img
+{
+    animation-duration: 0.25s;
+}
+
+/* Hrana i mjehurići */
+.hrana
+{
+    position: absolute;
+    z-index: 6;
+    width: 7px;
+    height: 5px;
+    border-radius: 2px;
+    background: #C8742E;
+    box-shadow: inset -1px -1px 0 rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+    transition: opacity 0.6s;
+}
+
+.mjehur
+{
+    position: absolute;
+    z-index: 6;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.08) 60%);
+    pointer-events: none;
+    animation: dizanje linear forwards;
+}
+
+@keyframes dizanje
+{
+    0% { transform: translate(0, 0); opacity: 0; }
+    10% { opacity: 1; }
+    50% { transform: translate(7px, calc(var(--put) * 0.5)); }
+    100% { transform: translate(-5px, var(--put)); opacity: 0.25; }
+}
+
+/* Noć (ugašeno svjetlo) */
+.noc-sloj
+{
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: rgba(2, 8, 25, 0.6);
+    opacity: 0;
+    transition: opacity 0.8s;
+    pointer-events: none;
+}
+
+.noc .noc-sloj
+{
+    opacity: 1;
+}
+
+.noc .riba img
+{
+    filter: brightness(0.6);
+}
+
+.noc .riba[data-kljuc="lignja"] img,
+.izgled-duboko .riba[data-kljuc="lignja"] img
+{
+    filter: drop-shadow(0 0 6px #7ff5e0) drop-shadow(0 0 14px #3fe0c8);
+}
+
+/* Kanta za brisanje */
+.kanta
+{
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    z-index: 8;
+    width: 62px;
+    padding: 8px 0 5px;
+    border-radius: 12px;
+    background: rgba(43, 36, 56, 0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s, background-color 0.2s;
+    pointer-events: none;
+}
+
+.akvarijum.vuce .kanta
+{
+    opacity: 1;
+}
+
+.kanta.iznad
+{
+    background: #B4233F;
+    transform: scale(1.12);
+}
+
+.kanta-poklopac
+{
+    position: relative;
+    width: 34px;
+    height: 5px;
+    background: #ffffff;
+    border-radius: 2px;
+    transition: transform 0.2s;
+}
+
+.kanta-poklopac::before
+{
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -5px;
+    width: 10px;
+    height: 5px;
+    margin-left: -5px;
+    border: 2px solid #ffffff;
+    border-bottom: none;
+    border-radius: 2px 2px 0 0;
+    box-sizing: border-box;
+}
+
+.kanta.iznad .kanta-poklopac
+{
+    transform: translate(-4px, -4px) rotate(-22deg);
+}
+
+.kanta-tijelo
+{
+    width: 28px;
+    height: 30px;
+    margin-top: 2px;
+    border: 2px solid #ffffff;
+    border-top: none;
+    border-radius: 0 0 5px 5px;
+    background: repeating-linear-gradient(90deg, transparent 0 5px, rgba(255, 255, 255, 0.75) 5px 7px);
+    background-position: 2px 0;
+}
+
+.kanta span
+{
+    font-size: 10.5px;
+    color: #ffffff;
+    margin-top: 4px;
+}
+
+.akv-info
+{
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--sljiva);
+}
+
+.akv-info .savjet
+{
+    margin: 0;
+}
+
+/* ===== Izgled: Duboko plavo ===== */
+.izgled-duboko
+{
+    --p1: #8F7B5D;
+    --p2: #5E503C;
+}
+
+.izgled-duboko .voda
+{
+    background: radial-gradient(ellipse at 50% -10%, rgba(120, 190, 255, 0.35), transparent 60%),
+                linear-gradient(180deg, #164E77 0%, #0B3352 45%, #04182A 100%);
+}
+
+.izgled-duboko .cestice
+{
+    display: block;
+}
+
+.izgled-duboko .zrake
+{
+    opacity: 0.45;
+}
+
+.izgled-duboko .dek img
+{
+    filter: brightness(0.8) saturate(1.1);
+}
+
+.izgled-duboko .dek[data-kljuc="koral"] img
+{
+    filter: drop-shadow(0 0 8px rgba(255, 140, 160, 0.8)) brightness(0.95);
+}
+
+/* ===== Izgled: Tropski greben ===== */
+.izgled-greben
+{
+    --p1: #F4E3B5;
+    --p2: #DCBE84;
+}
+
+.izgled-greben .voda
+{
+    background: linear-gradient(180deg, #8EDDEC 0%, #3DB2D1 35%, #1B85A8 75%, #0F6788 100%);
+}
+
+/* ===== Izgled: Stakleni akvarij ===== */
+.poklopac,
+.stalak,
+.staklo
+{
+    display: none;
+}
+
+.izgled-staklo
+{
+    --p1: #C9B9A2;
+    --p2: #9D8B72;
+    padding: 0 12px 30px;
+}
+
+.izgled-staklo .poklopac
+{
+    display: block;
+    position: relative;
+    height: 22px;
+    margin: 0 -6px;
+    background: linear-gradient(#3a3a3a, #1f1f1f);
+    border-radius: 8px 8px 2px 2px;
+}
+
+.izgled-staklo .poklopac::after
+{
+    content: "";
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    bottom: -5px;
+    height: 5px;
+    background: linear-gradient(#fff6c8, rgba(255, 246, 200, 0));
+}
+
+.noc.izgled-staklo .poklopac::after
+{
+    display: none;
+}
+
+.izgled-staklo .akvarijum
+{
+    height: 478px;
+    border-radius: 0 0 4px 4px;
+    border: 6px solid rgba(200, 225, 235, 0.95);
+    border-top: 0;
+}
+
+.izgled-staklo .voda
+{
+    background: linear-gradient(180deg, #CDEEF5 0%, #8BD0E3 30%, #4FA9C8 100%);
+}
+
+.izgled-staklo .pijesak
+{
+    left: 0;
+    right: 0;
+    border-radius: 0;
+    background:
+        radial-gradient(circle at 30% 40%, #E7D9C0 3px, transparent 3.5px) 0 0 / 11px 9px,
+        radial-gradient(circle at 70% 60%, #7E6E5A 2.5px, transparent 3px) 0 0 / 13px 10px,
+        radial-gradient(circle at 50% 50%, #B79F7E 3px, transparent 3.5px) 4px 3px / 9px 8px,
+        linear-gradient(var(--p1), var(--p2));
+}
+
+.izgled-staklo .staklo
+{
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 7;
+    pointer-events: none;
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0.3) 0 5%, transparent 5% 13%, rgba(255, 255, 255, 0.16) 13% 15%, transparent 15%);
+}
+
+.izgled-staklo .stalak
+{
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 30px;
+    background: linear-gradient(#A47A55, #6F4E34);
+    border-radius: 4px;
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.25);
+}

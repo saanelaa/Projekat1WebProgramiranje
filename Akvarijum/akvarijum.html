@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akvarijum - Student Fun Zone - IPI kursevi</title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../css/tekst.css">
+    <link rel="stylesheet" href="../css/oblikovanje.css">
+    <link rel="stylesheet" href="../css/pozicioniranje.css">
+    <link rel="stylesheet" href="../css/funzone.css">
+    <link rel="stylesheet" href="akvarijum.css">
+</head>
+<body>
+    <div class="zaglavlje">
+        <img src="../slike/logo-ipi.png" alt="IPI kursevi" />
+        <p>
+            IPI akademija više od pet godina održava stručne kurseve iz područja informacijskih i komunikacijskih tehnologija (ICT).
+        </p>
+    </div>
+
+    <nav class="navigacija">
+        <a href="../index.html">Početna</a>
+        <a href="../o-ipi.html">O IPI-ju</a>
+        <a href="../tecajevi.html">Kursevi</a>
+        <a href="../raspored.html">Raspored</a>
+        <a href="../prijava.html">Prijava</a>
+        <a href="../kontakt.html">Kontakt</a>
+        <div class="padajuci">
+            <a href="../StudentFunZone.html" class="selected">Student Fun Zone</a>
+            <div class="podmeni">
+                <a href="../Bingo/bingo.html">Bingo</a>
+                <a href="../Kviz/kviz.html">Kviz</a>
+                <a href="../Whiteboard/whiteboard.html">Whiteboard</a>
+                <a href="../VisionBoard/visionBoard.html">Vision Board</a>
+                <a href="../Kanban/kanban.html">Kanban</a>
+                <a href="akvarijum.html" class="selected">Akvarijum</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="glavno puna-sirina">
+
+        <div class="fun-naslov">
+            <div>
+                <h2>Akvarijum</h2>
+                <p>Odaberi ribe, biljke i dekoracije i složi svoj akvarijum. Elemente pomjeraš mišem, a brišeš ih tako što ih prevučeš u kantu.</p>
+            </div>
+            <span class="putanja">Student Fun Zone / Akvarijum</span>
+        </div>
+
+        <div class="traka">
+            <span class="oznaka">Izgled</span>
+            <button class="dugme sporedno izgled aktivno" data-izgled="duboko">Duboko plavo</button>
+            <button class="dugme sporedno izgled" data-izgled="greben">Tropski greben</button>
+            <button class="dugme sporedno izgled" data-izgled="staklo">Stakleni akvarij</button>
+            <span class="odvojnik"></span>
+            <label for="bojaVode">Boja vode</label>
+            <input type="color" id="bojaVode" value="#0B3352">
+            <button class="dugme sporedno" id="vratiBoju">Zadana</button>
+            <span class="razmak"></span>
+            <button class="dugme sporedno" id="hraniBtn">Nahrani ribe</button>
+            <button class="dugme sporedno" id="zoneBtn">Sortiraj u zone</button>
+            <button class="dugme sporedno" id="svjetloBtn">Ugasi svjetlo</button>
+        </div>
+
+        <div class="akv-raspored">
+
+            <!-- Odabir riba i dekoracija -->
+            <div class="akv-panel">
+                <div class="panel-izbor">
+                    <button class="panel-tab aktivan" data-panel="paletaRiba">Ribe</button>
+                    <button class="panel-tab" data-panel="paletaDekoracija">Dekoracije</button>
+                </div>
+                <p class="savjet" id="savjetPanel">Klikni ili prevuci ribu u akvarijum. Oznaka pokazuje zonu u kojoj riba živi.</p>
+                <div class="paleta" id="paletaRiba"></div>
+                <div class="paleta" id="paletaDekoracija" hidden></div>
+            </div>
+
+            <!-- Akvarijum -->
+            <div>
+                <div class="akv-okvir izgled-duboko" id="okvir">
+                    <div class="poklopac"></div>
+                    <div class="akvarijum" id="akvarijum">
+                        <div class="voda" id="voda"></div>
+                        <div class="cestice" data-html2canvas-ignore="true"></div>
+                        <div class="zrake" data-html2canvas-ignore="true"></div>
+                        <div class="povrsina-vode"></div>
+                        <div class="zone" id="zone">
+                            <div class="zona-linija" style="top:0"><span>Površina</span></div>
+                            <div class="zona-linija" style="top:31%"><span>Sredina</span></div>
+                            <div class="zona-linija" style="top:61%"><span>Dno</span></div>
+                        </div>
+                        <div class="pijesak"></div>
+                        <div class="noc-sloj"></div>
+                        <div class="sloj" id="sloj"></div>
+                        <div class="staklo"></div>
+                        <div class="kanta" id="kanta" data-html2canvas-ignore="true">
+                            <div class="kanta-poklopac"></div>
+                            <div class="kanta-tijelo"></div>
+                            <span>Obriši</span>
+                        </div>
+                    </div>
+                    <div class="stalak"></div>
+                </div>
+
+                <div class="akv-info">
+                    <span id="statistika"></span>
+                    <span class="savjet">Klikni na vodu da baciš hranu. Klikni na napuhaču da se napuše.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="akcije">
+            <button class="dugme opasno" id="isprazniBtn">Isprazni akvarijum</button>
+            <span class="razmak"></span>
+            <button class="dugme sporedno" id="pngBtn">Snimi kao PNG</button>
+            <button class="dugme" id="pdfBtn">Snimi kao PDF</button>
+            <button class="dugme akcent" id="mailBtn">Pošalji mailom</button>
+        </div>
+
+    </div>
+
+    <div class="podnozje">
+        <a href="#">IPI</a>
+        <a href="#">ECDL ispitni centar</a>
+        <a href="#">EUCIP ispitni centar</a>
+        <a href="#">Linux akademija</a>
+        <a href="#">Microsoftova IT akademija</a>
+        <a href="#">Ciscova akademija</a>
+        <a href="#">SAS kursevi</a>
+    </div>
+
+    <!-- Pop-up za pražnjenje akvarijuma (kao na Kanban stranici) -->
+    <div id="clearModal" class="modal">
+        <div class="modal-content">
+            <h3>Isprazniti akvarijum?</h3>
+            <p>Sve ribe, biljke i dekoracije će biti uklonjene.</p>
+            <div class="modal-buttons">
+                <button class="dugme opasno" id="clearYes">Isprazni</button>
+                <button class="dugme sporedno" id="clearNo">Poništi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pop-up Pošalji mailom (napravljen od modala sa Kanban stranice) -->
+    <div id="mailModal" class="modal">
+        <div class="modal-content">
+            <h3>Pošalji mailom</h3>
+            <p>Unesi email adresu na koju želiš poslati svoj akvarijum.</p>
+            <input type="email" id="mailInput" placeholder="ime.prezime@primjer.com" />
+            <label class="modal-opcija"><input type="checkbox" id="mailPrilog" checked> Preuzmi PDF za prilog</label>
+            <p class="modal-greska" id="mailGreska"></p>
+            <div class="modal-buttons">
+                <button class="dugme" id="mailPosalji">Pošalji</button>
+                <button class="dugme sporedno" id="mailPonisti">Poništi</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="../js/funzone.js"></script>
+    <script src="ribe.js"></script>
+    <script src="dekoracije.js"></script>
+    <script src="akvarijum.js"></script>
+</body>
+</html>
