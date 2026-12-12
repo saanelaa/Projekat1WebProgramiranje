@@ -1,0 +1,67 @@
+.content
+{
+    text-align: center;
+    background-color: #ffffff;
+    border: 1px solid var(--rub);
+    border-radius: 14px;
+    padding: 26px 20px 14px;
+}
+
+.content h1
+{
+    font-size: 34px;
+    letter-spacing: 12px;
+    color: var(--sljiva);
+    margin-bottom: 4px;
+}
+
+.content p
+{
+    color: var(--siva);
+}
+
+table
+{
+    margin: 16px auto 18px;
+    border-collapse: separate;
+    border-spacing: 6px;
+    width: 640px;
+    table-layout: fixed;
+}
+
+td
+{
+    text-align: center;
+    vertical-align: middle;
+    background-color: var(--lavanda-svijetla);
+    border: 1px solid var(--lavanda);
+    border-radius: 10px;
+    height: 96px;
+    padding: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.1s;
+}
+
+td:hover
+{
+    background-color: #e4d9f5;
+}
+
+td.slobodno
+{
+    background-color: var(--roza);
+    border-color: var(--roza);
+}
+
+td.slobodno strong
+{
+    color: #2A1030;
+}
+
+td.oznaceno
+{
+    background-color: var(--sljiva);
+    border-color: var(--sljiva);
+    color: #ffffff;
+}

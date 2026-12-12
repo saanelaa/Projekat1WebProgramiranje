@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="bs">
+    <head>
+        <meta charset="utf-8">
+        <title>Bingo - Student Fun Zone - IPI kursevi</title>
+        <link rel="icon" href="../favicon.ico">
+        <link rel="stylesheet" href="../css/tekst.css">
+        <link rel="stylesheet" href="../css/oblikovanje.css">
+        <link rel="stylesheet" href="../css/pozicioniranje.css">
+        <link rel="stylesheet" href="../css/funzone.css">
+        <link rel="stylesheet" href="style.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    </head>
+    <body>
+        <div class="zaglavlje">
+            <img src="../slike/logo-ipi.png" alt="IPI kursevi" />
+            <p>
+                IPI akademija više od pet godina održava stručne kurseve iz područja informacijskih i komunikacijskih tehnologija (ICT).
+            </p>
+        </div>
+
+        <nav class="navigacija">
+            <a href="../index.html">Početna</a>
+            <a href="../o-ipi.html">O IPI-ju</a>
+            <a href="../tecajevi.html">Kursevi</a>
+            <a href="../raspored.html">Raspored</a>
+            <a href="../prijava.html">Prijava</a>
+            <a href="../kontakt.html">Kontakt</a>
+            <div class="padajuci">
+                <a href="../StudentFunZone.html" class="selected">Student Fun Zone</a>
+                <div class="podmeni">
+                    <a href="bingo.html" class="selected">Bingo</a>
+                    <a href="../Kviz/kviz.html">Kviz</a>
+                    <a href="../Whiteboard/whiteboard.html">Whiteboard</a>
+                    <a href="../VisionBoard/visionBoard.html">Vision Board</a>
+                    <a href="../Kanban/kanban.html">Kanban</a>
+                    <a href="../Akvarijum/akvarijum.html">Akvarijum</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="glavno puna-sirina">
+
+            <div class="fun-naslov">
+                <div>
+                    <h2>Bingo</h2>
+                    <p>Pronađi nekoga ko... Klikni na polje kad nađeš osobu i skupi 5 polja zaredom.</p>
+                </div>
+                <span class="putanja">Student Fun Zone / Bingo</span>
+            </div>
+
+            <div class="content" id="contentToConvert">
+
+                <h1>BINGO</h1>
+
+                <p>Pronađi nekoga ko...</p>
+
+                <table>
+                    <tr>
+                        <td>Putovao u drugu zemlju.</td>
+                        <td>Letio je avionom.</td>
+                        <td>Ima više od troje braće i sestara.</td>
+                        <td>Ima pet ili više kućnih ljubimaca.</td>
+                        <td>Voli jesti kiseli kupus.</td>
+                    </tr>
+                    <tr>
+                        <td>Igra košarku.</td>
+                        <td>Voli Disney crtane filmove.</td>
+                        <td>Voli crtati.</td>
+                        <td>Voli HTML.</td>
+                        <td>Zna roniti.</td>
+                    </tr>
+                    <tr>
+                        <td>Omiljena boja je žuta.</td>
+                        <td>Ne voli plažu.</td>
+                        <td class="slobodno"><strong>SLOBODAN PROSTOR</strong></td>
+                        <td>Dobar je u matematici.</td>
+                        <td>Nema kućne ljubimce.</td>
+                    </tr>
+                    <tr>
+                        <td>Ne voli čokoladu.</td>
+                        <td>Boji se pauka.</td>
+                        <td>Voli peći kolačiće.</td>
+                        <td>Svira instrument.</td>
+                        <td>Alergičan je na mačke ili pse.</td>
+                    </tr>
+                    <tr>
+                        <td>Slavi rođendan u novembru.</td>
+                        <td>Voli jesti sir.</td>
+                        <td>Igra online igre.</td>
+                        <td>Ne voli pizzu.</td>
+                        <td>Voli pjevati.</td>
+                    </tr>
+                </table>
+
+                <p>Skupi 5 potpisa zaredom - BINGO!</p>
+
+                <p>Svaka osoba može staviti inicijale na vaš papir samo dva puta.</p>
+
+            </div>
+
+            <div class="akcije">
+                <button class="dugme sporedno" onclick="ocistiPolja()">Očisti oznake</button>
+                <button class="dugme" onclick="generatePDF()">Preuzmi kao PDF</button>
+            </div>
+
+        </div>
+
+        <div class="podnozje">
+            <a href="#">IPI</a>
+            <a href="#">ECDL ispitni centar</a>
+            <a href="#">EUCIP ispitni centar</a>
+            <a href="#">Linux akademija</a>
+            <a href="#">Microsoftova IT akademija</a>
+            <a href="#">Ciscova akademija</a>
+            <a href="#">SAS kursevi</a>
+        </div>
+
+        <script>
+        function generatePDF() {
+            const element = document.getElementById('contentToConvert');
+
+            const options = {
+                margin: 0.5,
+                filename: 'Bingo.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+
+            html2pdf().set(options).from(element).save();
+        }
+
+        // klik na polje ga označi (pronađena osoba)
+        document.querySelectorAll('#contentToConvert td').forEach(function (polje) {
+            polje.addEventListener('click', function () {
+                polje.classList.toggle('oznaceno');
+            });
+        });
+
+        function ocistiPolja() {
+            document.querySelectorAll('#contentToConvert td.oznaceno').forEach(function (polje) {
+                polje.classList.remove('oznaceno');
+            });
+        }
+        </script>
+    </body>
+</html>
