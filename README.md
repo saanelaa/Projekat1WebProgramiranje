@@ -106,8 +106,7 @@ Akvarijum/akvarijum.html     + akvarijum.js, akvarijum.css, ribe.js, dekoracije.
 
 - **Modeli riba** – vlastiti pikselni crteži (`Akvarijum/ribe.js`), crtani kao kockasti 3D modeli iz koda.
   Stil je inspirisan igrom Minecraft (Mojang Studios); nijedna slika iz igre nije korištena.
-- **Biljke i dekoracije** – vlastiti SVG crteži (`Akvarijum/dekoracije.js`).
-- **Ikone** za kontakt i RSS (`slike/ikone/`) – vlastiti SVG crteži.
+- **Ikone** za kontakt i RSS (`slike/ikone/`) 
 - **Fotografija zgrade IPI Akademije** (`slike/ipi-zgrada.png`) – IPI Akademija Tuzla.
 - **Ilustracije na Vision Boardu** (`VisionBoard/slike/`) i logo IPI – materijali sa laboratorijskih vježbi.
 - **Font NeoSans** – materijali sa laboratorijskih vježbi.
