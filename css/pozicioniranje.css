@@ -1,0 +1,38 @@
+.glavno
+{
+    display: flex;
+    align-items: flex-start;
+    gap: 26px;
+}
+
+/* stranice Student Fun Zone koriste cijelu širinu */
+.glavno.puna-sirina
+{
+    display: block;
+}
+
+.srednji
+{
+    flex: 1;
+    min-width: 0;
+}
+
+.desni
+{
+    width: 260px;
+    flex-shrink: 0;
+}
+
+.tecaj
+{
+    display: inline-block;
+    vertical-align: top;
+    width: 48%;
+    min-height: 180px;
+    margin-bottom: 20px;
+}
+
+.tecaj:nth-child(even)
+{
+    margin-right: 3.5%;
+}

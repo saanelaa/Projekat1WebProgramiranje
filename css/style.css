@@ -1,0 +1,22 @@
+body {
+    font-family: Arial;
+    text-align: center;
+}
+
+body {
+    font-family: Arial;
+}
+
+h1 {
+    text-align: center;
+}
+
+form {
+    border: 1px solid black;
+    padding: 20px;
+    margin: 20px;
+}
+
+button:hover {
+    background-color: lightgray;
+}

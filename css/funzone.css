@@ -1,0 +1,283 @@
+/* =========================================================
+   funzone.css - zajednički stilovi za stranice Student Fun Zone
+   (Bingo, Kviz, Whiteboard, Vision Board, Kanban, Akvarijum)
+   ========================================================= */
+
+.fun-naslov
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rub);
+}
+
+.fun-naslov h2
+{
+    font-size: 22px;
+    margin-bottom: 2px;
+}
+
+.fun-naslov p
+{
+    color: var(--siva);
+    margin: 0;
+    max-width: 640px;
+}
+
+.fun-naslov .putanja
+{
+    font-size: 12.5px;
+    color: var(--siva);
+    white-space: nowrap;
+}
+
+/* ===== Alatna traka ===== */
+.traka
+{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    background-color: #ffffff;
+    border: 1px solid var(--rub);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+}
+
+.traka .razmak
+{
+    flex: 1;
+}
+
+.traka .odvojnik
+{
+    width: 1px;
+    align-self: stretch;
+    background-color: var(--rub);
+    margin: 0 4px;
+}
+
+.traka label,
+.traka .oznaka
+{
+    color: var(--siva);
+    font-size: 13px;
+}
+
+/* ===== Dugmad ===== */
+.dugme
+{
+    font-family: NeoSans, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.2;
+    background-color: var(--sljiva);
+    color: #ffffff;
+    border: 1px solid var(--sljiva);
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.dugme:hover
+{
+    background-color: var(--sljiva-tamna);
+}
+
+.dugme:active
+{
+    transform: translateY(1px);
+}
+
+.dugme.sporedno
+{
+    background-color: #ffffff;
+    color: var(--sljiva);
+    border-color: var(--rub);
+}
+
+.dugme.sporedno:hover
+{
+    background-color: var(--lavanda-svijetla);
+    border-color: var(--lavanda);
+}
+
+.dugme.akcent,
+.dugme.aktivno
+{
+    background-color: var(--roza);
+    border-color: var(--roza);
+    color: #2A1030;
+}
+
+.dugme.akcent:hover
+{
+    background-color: #d4678a;
+}
+
+.dugme.opasno
+{
+    background-color: #ffffff;
+    color: #B4233F;
+    border-color: #f0c4cf;
+}
+
+.dugme.opasno:hover
+{
+    background-color: #fdeef2;
+}
+
+.akcije
+{
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.akcije .razmak
+{
+    flex: 1;
+}
+
+/* ===== Modal (pop-up) - preuzet sa Kanban stranice i prilagođen ===== */
+.modal
+{
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(43, 36, 56, 0.55);
+}
+
+.modal-content
+{
+    background: #ffffff;
+    width: 380px;
+    margin: 12% auto;
+    padding: 24px;
+    border-radius: 14px;
+    border-top: 5px solid var(--roza);
+    text-align: center;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content h3
+{
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.modal-content p
+{
+    color: var(--siva);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.modal-content input[type="text"],
+.modal-content input[type="email"],
+.modal-content input[type="date"],
+.modal-content select,
+.modal-content textarea
+{
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--lavanda);
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--tekst);
+    background: #ffffff;
+}
+
+.modal-content input:focus,
+.modal-content select:focus
+{
+    outline: none;
+    border-color: var(--roza);
+    box-shadow: 0 0 0 3px rgba(224, 122, 155, 0.2);
+}
+
+.modal-content .red-polja
+{
+    display: flex;
+    gap: 8px;
+}
+
+.modal-content .red-polja > *
+{
+    flex: 1;
+}
+
+.modal-content label
+{
+    display: block;
+    text-align: left;
+    font-size: 12.5px;
+    color: var(--siva);
+    margin-top: 10px;
+}
+
+.modal-opcija
+{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--siva);
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.modal-greska
+{
+    color: #B4233F;
+    font-size: 12.5px;
+    min-height: 18px;
+    margin: 6px 0 0;
+}
+
+.modal-buttons
+{
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* ===== Kratka obavijest na dnu ekrana ===== */
+.obavijest
+{
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translate(-50%, 20px);
+    background-color: var(--sljiva);
+    color: #ffffff;
+    padding: 11px 20px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    z-index: 2000;
+    font-size: 14px;
+}
+
+.obavijest.vidljiva
+{
+    opacity: 1;
+    transform: translate(-50%, 0);
+}

@@ -1,0 +1,22 @@
+table, td {
+    border: 2px solid black;
+}
+
+table {
+    margin-left: auto;
+    margin-right: auto;
+    border-collapse: collapse;
+    width: 580px;
+    table-layout: fixed;
+}
+
+td {
+    text-align: center;
+    vertical-align: middle;
+    background-color: #FFFF6B;
+    height: 90px;
+}
+
+body {
+    text-align: center;
+}

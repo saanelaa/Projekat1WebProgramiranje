@@ -1,0 +1,400 @@
+/* ===== Paleta boja (Lavanda i šljiva) ===== */
+:root
+{
+    --sljiva: #3D2C5E;
+    --sljiva-tamna: #2C1F45;
+    --roza: #E07A9B;
+    --roza-tamna: #A8436B;
+    --lavanda: #CFC2EA;
+    --lavanda-svijetla: #EFE7FA;
+    --pozadina: #E8E2F2;
+    --sadrzaj: #FCFAFF;
+    --rub: #DDD2EE;
+    --tekst: #2B2438;
+    --siva: #6E6680;
+}
+
+*
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html
+{
+    background-color: var(--pozadina);
+}
+
+body
+{
+    width: 1100px;
+    margin: 24px auto;
+}
+
+p
+{
+    margin-bottom: 10px;
+}
+
+/* ===== Zaglavlje ===== */
+.zaglavlje
+{
+    background-color: #ffffff;
+    border-radius: 14px 14px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 18px 26px;
+}
+
+.zaglavlje img
+{
+    display: block;
+}
+
+.zaglavlje p
+{
+    max-width: 360px;
+    margin-bottom: 0;
+    text-align: right;
+    padding-right: 14px;
+    border-right: 3px solid var(--roza);
+}
+
+/* ===== Meni ===== */
+.navigacija
+{
+    background-color: var(--sljiva);
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 50;
+}
+
+.navigacija a
+{
+    display: block;
+    padding: 14px 18px;
+    color: #F3EEFA;
+}
+
+.navigacija a:hover
+{
+    background-color: var(--sljiva-tamna);
+    text-decoration: none;
+}
+
+.navigacija a.selected
+{
+    background-color: var(--roza);
+    color: #2A1030;
+}
+
+/* Padajući podmeni "Student Fun Zone" */
+.padajuci
+{
+    position: relative;
+    margin-left: auto;
+}
+
+.padajuci > a::after
+{
+    content: "";
+    display: inline-block;
+    margin-left: 8px;
+    vertical-align: middle;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid currentColor;
+}
+
+.podmeni
+{
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    min-width: 220px;
+    background-color: #ffffff;
+    border-top: 3px solid var(--roza);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 12px 26px rgba(61, 44, 94, 0.25);
+    overflow: hidden;
+}
+
+.padajuci:hover .podmeni,
+.padajuci:focus-within .podmeni
+{
+    display: block;
+}
+
+.navigacija .podmeni a
+{
+    color: var(--tekst);
+    padding: 11px 18px;
+    border-bottom: 1px solid var(--rub);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.navigacija .podmeni a:last-child
+{
+    border-bottom: none;
+}
+
+.navigacija .podmeni a:hover
+{
+    background-color: var(--lavanda-svijetla);
+    color: var(--sljiva);
+}
+
+.navigacija .podmeni a.selected
+{
+    background-color: var(--lavanda-svijetla);
+    color: var(--sljiva);
+    border-left: 4px solid var(--roza);
+}
+
+/* ===== Glavni dio ===== */
+.glavno
+{
+    background-color: var(--sadrzaj);
+    padding: 30px 26px;
+    min-height: 500px;
+}
+
+.clanak
+{
+    background-color: #ffffff;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--rub);
+    border-radius: 12px;
+}
+
+.istaknuto
+{
+    background-color: var(--lavanda-svijetla);
+    border-color: var(--lavanda);
+}
+
+.kontakt
+{
+    background-color: #ffffff;
+    border: 1px solid var(--rub);
+    border-top: 4px solid var(--roza);
+    border-radius: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+}
+
+.kontakt h3
+{
+    border-bottom: 1px solid var(--rub);
+    margin: 0 0 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+}
+
+.kontakt p
+{
+    margin: 10px 14px;
+    padding: 4px 0 0 38px;
+    min-height: 28px;
+    background-repeat: no-repeat;
+    background-position: left top;
+    background-size: 28px 28px;
+}
+
+.telefon
+{
+    background-image: url('../slike/ikone/telefon.svg');
+}
+
+.email
+{
+    background-image: url('../slike/ikone/email.svg');
+}
+
+.radno-vrijeme
+{
+    background-image: url('../slike/ikone/sat.svg');
+}
+
+.rss
+{
+    display: block;
+    margin-left: 6px;
+    padding-left: 32px;
+    line-height: 24px;
+    background-image: url('../slike/ikone/rss.svg');
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 24px 24px;
+}
+
+/* ===== Podnožje ===== */
+.podnozje
+{
+    background-color: var(--sljiva);
+    border-radius: 0 0 14px 14px;
+    padding: 16px 26px;
+}
+
+.podnozje a
+{
+    padding: 0 16px 0 0;
+}
+
+/* ===== Kursevi ===== */
+.tecaj
+{
+    background-color: #ffffff;
+    border: 1px solid var(--rub);
+    border-top: 4px solid var(--lavanda);
+    border-radius: 12px;
+    transition: border-color 0.2s;
+}
+
+.tecaj:hover
+{
+    border-top-color: var(--roza);
+}
+
+.tecaj h3
+{
+    margin: 12px 14px 4px 14px;
+}
+
+.tecaj em
+{
+    padding-left: 14px;
+}
+
+.tecaj p
+{
+    margin: 6px 14px 14px 14px;
+}
+
+.clanak img
+{
+    float: left;
+    margin-right: 14px;
+    border-radius: 8px;
+    border: 1px solid var(--rub);
+    padding: 4px;
+    background-color: #ffffff;
+}
+
+/* ===== O IPI Akademiji ===== */
+.cinjenice
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.cinjenica
+{
+    background-color: #ffffff;
+    border-radius: 10px;
+    border-left: 4px solid var(--roza);
+    padding: 12px 14px;
+}
+
+.cinjenica strong
+{
+    display: block;
+    font-size: 20px;
+    line-height: 1.2;
+    color: var(--sljiva);
+}
+
+.cinjenica span
+{
+    font-size: 13px;
+    color: var(--siva);
+}
+
+.prednosti
+{
+    list-style: none;
+}
+
+.prednosti li
+{
+    position: relative;
+    padding: 6px 0 6px 22px;
+    border-bottom: 1px solid var(--rub);
+}
+
+.prednosti li:last-child
+{
+    border-bottom: none;
+}
+
+.prednosti li::before
+{
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 13px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--roza);
+}
+
+/* ===== Student Fun Zone - kartice ===== */
+.fun-kartice
+{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.fun-kartica
+{
+    display: block;
+    background-color: #ffffff;
+    border: 1px solid var(--rub);
+    border-left: 5px solid var(--lavanda);
+    border-radius: 12px;
+    padding: 16px 18px;
+    color: var(--tekst);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.fun-kartica:hover
+{
+    text-decoration: none;
+    border-left-color: var(--roza);
+    box-shadow: 0 6px 18px rgba(61, 44, 94, 0.12);
+}
+
+.fun-kartica h3
+{
+    margin-bottom: 4px;
+}
+
+.fun-kartica p
+{
+    color: var(--siva);
+    margin-bottom: 8px;
+}
+
+.fun-kartica span
+{
+    color: var(--roza-tamna);
+    font-size: 13px;
+}
+
+.fun-kartica.nova
+{
+    border-left-color: var(--roza);
+    background-color: var(--lavanda-svijetla);
+}

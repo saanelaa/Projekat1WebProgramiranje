@@ -1,0 +1,123 @@
+@font-face
+{
+    font-family: NeoSans;
+    src: url('../fontovi/NeoSans.woff');
+    font-weight: normal;
+}
+
+/* podebljani tekst (strong, b, h1-h3) automatski koristi NeoSansMedium */
+@font-face
+{
+    font-family: NeoSans;
+    src: url('../fontovi/NeoSansMedium.woff');
+    font-weight: bold;
+}
+
+@font-face
+{
+    font-family: NeoSansMedium;
+    src: url('../fontovi/NeoSansMedium.woff');
+}
+
+body
+{
+    font-family: NeoSans, Arial, sans-serif;
+    line-height: 1.45;
+    font-size: 14px;
+    color: var(--tekst);
+}
+
+h1, h2, h3, h4
+{
+    font-family: NeoSansMedium, NeoSans, Arial, sans-serif;
+    font-weight: normal;
+    color: var(--sljiva);
+}
+
+h2
+{
+    font-size: 19px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+h3
+{
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.tecaj
+{
+    font-size: 13px;
+}
+
+.tecaj h3
+{
+    color: var(--sljiva);
+    text-transform: uppercase;
+}
+
+.tecaj em
+{
+    color: var(--roza-tamna);
+    font-style: normal;
+    font-size: 12px;
+}
+
+.kontakt h3
+{
+    color: var(--sljiva);
+    text-transform: uppercase;
+}
+
+strong
+{
+    font-family: NeoSansMedium, NeoSans, Arial, sans-serif;
+    font-weight: normal;
+    color: var(--sljiva);
+}
+
+.rss
+{
+    font-size: 13px;
+}
+
+.zaglavlje p
+{
+    font-size: 12.5px;
+    color: var(--siva);
+    font-style: italic;
+}
+
+a
+{
+    color: var(--roza-tamna);
+    text-decoration: none;
+}
+
+a:hover
+{
+    text-decoration: underline;
+}
+
+.navigacija a
+{
+    font-family: NeoSansMedium, NeoSans, Arial, sans-serif;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.podnozje a
+{
+    font-size: 13px;
+    color: var(--lavanda-svijetla);
+    text-decoration: none;
+}
+
+.podnozje a:hover
+{
+    text-decoration: underline;
+}

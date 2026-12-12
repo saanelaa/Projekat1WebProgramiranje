@@ -1,0 +1,93 @@
+table
+{
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 10px;
+}
+
+td, th
+{
+    font-size: 12.5px;
+    border: solid 1px var(--rub);
+    padding: 7px 6px;
+}
+
+th
+{
+    color: #ffffff;
+    background-color: var(--sljiva);
+    font-family: NeoSansMedium, NeoSans, Arial, sans-serif;
+    font-weight: normal;
+    height: 34px;
+}
+
+td:nth-child(4)
+{
+    text-align: right;
+    padding-right: 8px;
+}
+
+tr:nth-child(odd)
+{
+    background-color: var(--lavanda-svijetla);
+}
+
+tr:hover td
+{
+    background-color: #f8e3ea;
+}
+
+/* Datum početka kao mali kalendar */
+td.pocetak
+{
+    white-space: nowrap;
+}
+
+.datum
+{
+    display: inline-block;
+    vertical-align: middle;
+    width: 38px;
+    margin-right: 9px;
+    border: 1px solid var(--lavanda);
+    border-radius: 7px;
+    overflow: hidden;
+    background-color: #ffffff;
+    text-align: center;
+    line-height: 1;
+}
+
+.datum .mjesec
+{
+    display: block;
+    background-color: var(--roza);
+    color: #2A1030;
+    font-size: 9.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 0 2px;
+}
+
+.datum .dan
+{
+    display: block;
+    font-family: NeoSansMedium, NeoSans, Arial, sans-serif;
+    font-size: 16px;
+    color: var(--sljiva);
+    padding: 4px 0 4px;
+}
+
+.dan-sedmice
+{
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 1.25;
+    color: var(--tekst);
+}
+
+.dan-sedmice small
+{
+    display: block;
+    font-size: 11px;
+    color: var(--siva);
+}
