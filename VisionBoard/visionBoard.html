@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vision Board - Student Fun Zone - IPI kursevi</title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../css/tekst.css">
+    <link rel="stylesheet" href="../css/oblikovanje.css">
+    <link rel="stylesheet" href="../css/pozicioniranje.css">
+    <link rel="stylesheet" href="../css/funzone.css">
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="zaglavlje">
+        <img src="../slike/logo-ipi.png" alt="IPI kursevi" />
+        <p>
+            IPI akademija više od pet godina održava stručne kurseve iz područja informacijskih i komunikacijskih tehnologija (ICT).
+        </p>
+    </div>
+
+    <nav class="navigacija">
+        <a href="../index.html">Početna</a>
+        <a href="../o-ipi.html">O IPI-ju</a>
+        <a href="../tecajevi.html">Kursevi</a>
+        <a href="../raspored.html">Raspored</a>
+        <a href="../prijava.html">Prijava</a>
+        <a href="../kontakt.html">Kontakt</a>
+        <div class="padajuci">
+            <a href="../StudentFunZone.html" class="selected">Student Fun Zone</a>
+            <div class="podmeni">
+                <a href="../Bingo/bingo.html">Bingo</a>
+                <a href="../Kviz/kviz.html">Kviz</a>
+                <a href="../Whiteboard/whiteboard.html">Whiteboard</a>
+                <a href="visionBoard.html" class="selected">Vision Board</a>
+                <a href="../Kanban/kanban.html">Kanban</a>
+                <a href="../Akvarijum/akvarijum.html">Akvarijum</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="glavno puna-sirina">
+
+        <div class="fun-naslov">
+            <div>
+                <h2>Vision Board</h2>
+                <p>Zakači bilješke, slike, citate i emojije koji te motivišu. Elemente pomjeraš mišem, a tekst mijenjaš klikom na njega.</p>
+            </div>
+            <span class="putanja">Student Fun Zone / Vision Board</span>
+        </div>
+
+        <div class="traka">
+            <button class="dugme" id="addNoteBtn">Dodaj bilješku</button>
+            <div class="boje-biljeski" id="bojeBiljeski">
+                <button class="boja-b aktivna" data-boja="color1" title="Žuta"></button>
+                <button class="boja-b" data-boja="color2" title="Roza"></button>
+                <button class="boja-b" data-boja="color3" title="Plava"></button>
+                <button class="boja-b" data-boja="color4" title="Zelena"></button>
+                <button class="boja-b" data-boja="color5" title="Lavanda"></button>
+                <button class="boja-b" data-boja="color6" title="Breskva"></button>
+            </div>
+            <span class="odvojnik"></span>
+            <button class="dugme sporedno" id="addImageBtn">Dodaj sliku</button>
+            <button class="dugme sporedno" id="uploadBtn">Moja slika</button>
+            <input type="file" id="uploadInput" accept="image/*" hidden>
+            <button class="dugme sporedno" id="addQuoteBtn">Dodaj citat</button>
+            <div class="emoji-omot" id="emojiOmot">
+                <button class="dugme sporedno" id="addEmojiBtn">Dodaj emoji</button>
+                <!-- Izbornik emojija: kategorije, emoji i veličina -->
+                <div class="emoji-izbornik" id="emojiIzbornik" hidden>
+                    <div class="emoji-kategorije" id="emojiKategorije"></div>
+                    <div class="emoji-mreza" id="emojiMreza"></div>
+                    <div class="emoji-dno">
+                        <span>Veličina</span>
+                        <button class="velicina-e" data-v="44">Mala</button>
+                        <button class="velicina-e aktivna" data-v="64">Srednja</button>
+                        <button class="velicina-e" data-v="96">Velika</button>
+                    </div>
+                </div>
+            </div>
+            <span class="razmak"></span>
+            <button class="dugme sporedno" id="saveBtn">Sačuvaj ploču</button>
+            <button class="dugme opasno" id="clearBtn">Očisti ploču</button>
+        </div>
+
+        <div id="board"></div>
+
+        <div class="akcije">
+            <span class="napomena">Ploča se čuva u pregledniku (localStorage) kad klikneš "Sačuvaj ploču".</span>
+            <span class="razmak"></span>
+            <button class="dugme sporedno" id="pngBtn">Snimi kao PNG</button>
+            <button class="dugme" id="pdfBtn">Snimi kao PDF</button>
+            <button class="dugme akcent" id="mailBtn">Pošalji mailom</button>
+        </div>
+
+    </div>
+
+    <div class="podnozje">
+        <a href="#">IPI</a>
+        <a href="#">ECDL ispitni centar</a>
+        <a href="#">EUCIP ispitni centar</a>
+        <a href="#">Linux akademija</a>
+        <a href="#">Microsoftova IT akademija</a>
+        <a href="#">Ciscova akademija</a>
+        <a href="#">SAS kursevi</a>
+    </div>
+
+    <!-- Pop-up za brisanje ploče (kao na Kanban stranici) -->
+    <div id="clearModal" class="modal">
+        <div class="modal-content">
+            <h3>Očistiti ploču?</h3>
+            <p>Sve bilješke, slike i citati će biti uklonjeni.</p>
+            <div class="modal-buttons">
+                <button class="dugme opasno" id="clearYes">Očisti</button>
+                <button class="dugme sporedno" id="clearNo">Poništi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pop-up Pošalji mailom (napravljen od modala sa Kanban stranice) -->
+    <div id="mailModal" class="modal">
+        <div class="modal-content">
+            <h3>Pošalji mailom</h3>
+            <p>Unesi email adresu na koju želiš poslati Vision Board.</p>
+            <input type="email" id="mailInput" placeholder="ime.prezime@primjer.com" />
+            <label class="modal-opcija"><input type="checkbox" id="mailPrilog" checked> Preuzmi PDF za prilog</label>
+            <p class="modal-greska" id="mailGreska"></p>
+            <div class="modal-buttons">
+                <button class="dugme" id="mailPosalji">Pošalji</button>
+                <button class="dugme sporedno" id="mailPonisti">Poništi</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="../js/funzone.js"></script>
+    <script src="slikeUzorci.js"></script>
+    <script src="javascript.js"></script>
+</body>
+</html>
