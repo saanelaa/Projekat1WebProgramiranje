@@ -1,0 +1,51 @@
+form
+{
+    background-color: #ffffff;
+    border: 1px solid var(--rub);
+    border-radius: 14px;
+    padding: 10px 26px 22px;
+}
+
+form h3
+{
+    margin: 22px 0 8px;
+}
+
+form label
+{
+    display: block;
+    padding: 7px 12px;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+form label:hover
+{
+    background-color: var(--lavanda-svijetla);
+}
+
+form input
+{
+    accent-color: var(--sljiva);
+    margin-right: 8px;
+}
+
+#result
+{
+    display: none;
+    margin-top: 18px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background-color: var(--lavanda-svijetla);
+    border-left: 5px solid var(--roza);
+    font-family: NeoSansMedium, NeoSans, Arial, sans-serif;
+    font-size: 17px;
+    color: var(--sljiva);
+}
+
+#result.vidljiv
+{
+    display: block;
+}
