@@ -1,0 +1,202 @@
+/* Raspored: alati lijevo, ploča desno */
+.wb-raspored
+{
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+/* Alati */
+.wb-alati
+{
+    background-color: var(--sljiva);
+    border-radius: 12px;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.wb-grupa
+{
+    color: var(--lavanda);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 8px 6px 2px;
+}
+
+.wb-grupa:first-child
+{
+    padding-top: 2px;
+}
+
+.alat
+{
+    font-family: NeoSans, Arial, sans-serif;
+    font-size: 13.5px;
+    text-align: left;
+    color: #F3EEFA;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.alat:hover
+{
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.alat.aktivan
+{
+    background-color: var(--roza);
+    color: #2A1030;
+}
+
+/* Boje */
+.boje
+{
+    display: flex;
+    gap: 5px;
+}
+
+.boja
+{
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    padding: 0;
+}
+
+.boja.aktivna
+{
+    box-shadow: 0 0 0 2px var(--sljiva);
+    transform: scale(1.1);
+}
+
+#colorPicker
+{
+    width: 32px;
+    height: 28px;
+    border: 1px solid var(--rub);
+    border-radius: 6px;
+    padding: 1px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+#brushSize
+{
+    width: 90px;
+    accent-color: var(--sljiva);
+}
+
+.vrijednost
+{
+    min-width: 20px;
+    font-size: 13px;
+    color: var(--sljiva);
+}
+
+.kvacica
+{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.kvacica input
+{
+    accent-color: var(--sljiva);
+}
+
+#pozadinaIzbor
+{
+    font-family: inherit;
+    font-size: 13px;
+    border: 1px solid var(--rub);
+    border-radius: 6px;
+    padding: 5px 6px;
+    color: var(--tekst);
+}
+
+/* Područje za crtanje - tri sloja canvasa jedan preko drugog */
+.wb-platno
+{
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--rub);
+    box-shadow: 0 4px 16px rgba(61, 44, 94, 0.12);
+    background: #ffffff;
+    line-height: 0;
+}
+
+.wb-platno canvas
+{
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+#board,
+#pregled
+{
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+#board
+{
+    touch-action: none;
+    /* elegantni kursor markera */
+    cursor: url('marker.png') 0 30, auto;
+}
+
+#board.oblik
+{
+    cursor: crosshair;
+}
+
+#board.gumica
+{
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><circle cx='12' cy='12' r='10' fill='white' fill-opacity='0.6' stroke='%233D2C5E' stroke-width='1.5'/></svg>") 12 12, auto;
+}
+
+#board.tekst
+{
+    cursor: text;
+}
+
+#board.kanta
+{
+    cursor: cell;
+}
+
+#pregled
+{
+    pointer-events: none;
+}
+
+.tekst-unos
+{
+    display: none;
+    position: absolute;
+    min-width: 220px;
+    border: 1px dashed var(--roza);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 2px 6px;
+    font-family: NeoSans, Arial, sans-serif;
+    outline: none;
+    line-height: 1.2;
+    z-index: 5;
+}
