@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban ploča - Student Fun Zone - IPI kursevi</title>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../css/tekst.css">
+    <link rel="stylesheet" href="../css/oblikovanje.css">
+    <link rel="stylesheet" href="../css/pozicioniranje.css">
+    <link rel="stylesheet" href="../css/funzone.css">
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <div class="zaglavlje">
+        <img src="../slike/logo-ipi.png" alt="IPI kursevi" />
+        <p>
+            IPI akademija više od pet godina održava stručne kurseve iz područja informacijskih i komunikacijskih tehnologija (ICT).
+        </p>
+    </div>
+
+    <nav class="navigacija">
+        <a href="../index.html">Početna</a>
+        <a href="../o-ipi.html">O IPI-ju</a>
+        <a href="../tecajevi.html">Kursevi</a>
+        <a href="../raspored.html">Raspored</a>
+        <a href="../prijava.html">Prijava</a>
+        <a href="../kontakt.html">Kontakt</a>
+        <div class="padajuci">
+            <a href="../StudentFunZone.html" class="selected">Student Fun Zone</a>
+            <div class="podmeni">
+                <a href="../Bingo/bingo.html">Bingo</a>
+                <a href="../Kviz/kviz.html">Kviz</a>
+                <a href="../Whiteboard/whiteboard.html">Whiteboard</a>
+                <a href="../VisionBoard/visionBoard.html">Vision Board</a>
+                <a href="kanban.html" class="selected">Kanban</a>
+                <a href="../Akvarijum/akvarijum.html">Akvarijum</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="glavno puna-sirina">
+
+        <div class="fun-naslov">
+            <div>
+                <h2>Kanban ploča</h2>
+                <p>Dodaj zadatke i prevlači ih između kolona. Dupli klik na zadatak otvara uređivanje. Ploča se čuva automatski.</p>
+            </div>
+            <span class="putanja">Student Fun Zone / Kanban</span>
+        </div>
+
+        <div class="traka buttons">
+            <button class="dugme" id="addTaskBtn">Dodaj zadatak</button>
+            <input type="text" id="pretraga" class="pretraga" placeholder="Pretraži zadatke ili predmet...">
+            <div class="legenda">
+                <span><i class="tacka visok"></i>Visok</span>
+                <span><i class="tacka srednji"></i>Srednji</span>
+                <span><i class="tacka nizak"></i>Nizak</span>
+            </div>
+            <span class="razmak"></span>
+            <button class="dugme opasno" id="clearBoardBtn">Očisti ploču</button>
+        </div>
+
+        <div id="taskModal" class="modal">
+            <div class="modal-content">
+                <h3 id="modalNaslov">Dodaj zadatak</h3>
+                <input type="text" id="taskInput" placeholder="Vaš zadatak..." />
+                <div class="red-polja">
+                    <div>
+                        <label for="predmetInput">Predmet</label>
+                        <input type="text" id="predmetInput" list="predmeti" placeholder="npr. Web programiranje" />
+                        <datalist id="predmeti">
+                            <option value="Web programiranje">
+                            <option value="Baze podataka">
+                            <option value="Engleski jezik">
+                            <option value="Matematika">
+                            <option value="Ostalo">
+                        </datalist>
+                    </div>
+                    <div>
+                        <label for="prioritetInput">Prioritet</label>
+                        <select id="prioritetInput">
+                            <option value="visok">Visok</option>
+                            <option value="srednji" selected>Srednji</option>
+                            <option value="nizak">Nizak</option>
+                        </select>
+                    </div>
+                </div>
+                <label for="rokInput">Rok</label>
+                <input type="date" id="rokInput" />
+                <p class="modal-greska" id="taskGreska"></p>
+                <div class="modal-buttons">
+                    <button class="dugme" id="modalAdd">Dodaj</button>
+                    <button class="dugme sporedno" id="modalCancel">Poništi</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="clearModal" class="modal">
+            <div class="modal-content">
+                <h3>Očistiti ploču?</h3>
+                <p>Ova radnja se ne može poništiti!</p>
+                <div class="modal-buttons">
+                    <button class="dugme opasno" id="clearYes">Očisti</button>
+                    <button class="dugme sporedno" id="clearNo">Poništi</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="board" id="ploca">
+            <div class="column" data-status="todo">
+                <h2>Za uraditi <span class="brojac">0</span></h2>
+                <div class="taskList"></div>
+            </div>
+
+            <div class="column" data-status="progress">
+                <h2>U toku <span class="brojac">0</span></h2>
+                <div class="taskList"></div>
+            </div>
+
+            <div class="column" data-status="review">
+                <h2>Na provjeri <span class="brojac">0</span></h2>
+                <div class="taskList"></div>
+            </div>
+
+            <div class="column" data-status="done">
+                <h2>Završeno <span class="brojac">0</span></h2>
+                <div class="taskList"></div>
+            </div>
+        </div>
+
+        <div class="akcije">
+            <span class="napomena" id="statistika"></span>
+            <span class="razmak"></span>
+            <button class="dugme sporedno" id="saveBoardBtn">Snimi kao PNG</button>
+            <button class="dugme" id="pdfBtn">Snimi kao PDF</button>
+            <button class="dugme akcent" id="mailBtn">Pošalji mailom</button>
+        </div>
+
+    </div>
+
+    <div class="podnozje">
+        <a href="#">IPI</a>
+        <a href="#">ECDL ispitni centar</a>
+        <a href="#">EUCIP ispitni centar</a>
+        <a href="#">Linux akademija</a>
+        <a href="#">Microsoftova IT akademija</a>
+        <a href="#">Ciscova akademija</a>
+        <a href="#">SAS kursevi</a>
+    </div>
+
+    <!-- Pop-up Pošalji mailom (napravljen od modala sa ove Kanban stranice) -->
+    <div id="mailModal" class="modal">
+        <div class="modal-content">
+            <h3>Pošalji mailom</h3>
+            <p>Unesi email adresu na koju želiš poslati Kanban ploču.</p>
+            <input type="email" id="mailInput" placeholder="ime.prezime@primjer.com" />
+            <label class="modal-opcija"><input type="checkbox" id="mailPrilog" checked> Preuzmi PDF za prilog</label>
+            <p class="modal-greska" id="mailGreska"></p>
+            <div class="modal-buttons">
+                <button class="dugme" id="mailPosalji">Pošalji</button>
+                <button class="dugme sporedno" id="mailPonisti">Poništi</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="../js/funzone.js"></script>
+    <script src="javascript1.js"></script>
+</body>
+</html>
