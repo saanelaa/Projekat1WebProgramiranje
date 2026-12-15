@@ -9,20 +9,6 @@ Za izvoz u PNG/PDF koriste se male biblioteke html2canvas i jsPDF.
 2. Otvoriti `index.html` u pregledniku (Chrome, Edge ili Firefox) – dvoklikom na fajl.
 3. Za dugmad **Snimi kao PNG / PDF** potrebna je internet konekcija, jer se biblioteke
    html2canvas i jsPDF učitavaju sa cdnjs.cloudflare.com.
-## Struktura projekta
-index.html, o-ipi.html, tecajevi.html, raspored.html, prijava.html, kontakt.html
-StudentFunZone.html          početna stranica Student Fun Zone
-css/                         stilovi stranice (tekst, oblikovanje, pozicioniranje, obrasci, tablice)
-css/funzone.css              zajednički stilovi za Fun Zone (traka s alatima, dugmad, pop-up)
-js/funzone.js                zajedničke funkcije: Snimi kao PNG/PDF i pop-up "Pošalji mailom"
-fontovi/                     NeoSans i NeoSansMedium
-slike/                       logo i ikonice
-Bingo/bingo.html
-Kviz/kviz.html
-Whiteboard/whiteboard.html   + javascript.js, style.css
-VisionBoard/visionBoard.html + javascript.js, style.css, slikeUzorci.js, slike/
-Kanban/kanban.html           + javascript1.js, style1.css
-Akvarijum/akvarijum.html     + akvarijum.js, akvarijum.css, ribe.js, dekoracije.js
 ## Meni i "framework" stranice
 - Vodoravni meni na svim stranicama. **Student Fun Zone** ima padajući podmeni
   (Bingo, Kviz, Whiteboard, Vision Board, Kanban, Akvarijum).
